@@ -1,5 +1,9 @@
 import os
-MAX_CHARS = 10000
+
+from google.genai import types
+
+from config import MAX_CHARS
+
 
 def get_file_content(working_directory, file_path):
     try:
@@ -22,3 +26,22 @@ def get_file_content(working_directory, file_path):
 
     except Exception as e:
         return f"Error getting file content: {e}"
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Read content of a file from the specified directory relative to the working directory, providing content which is truncated to MAX_CHARS",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "directory": types.Schema(
+                type=types.Type.STRING,
+                description="Directory path to list files from, relative to the working directory (default is the working directory itself)",
+            ),
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="Path to the file to read",
+            )
+        },
+        required=["file_path"],
+    ),
+)
